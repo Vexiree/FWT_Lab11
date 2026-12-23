@@ -146,6 +146,7 @@ body {
   display: table;
   width: 100%;
   border-collapse: collapse;
+  border: 2px solid #176121;
   background-color: #f7fcf8;
   color: #1f2922;
 }
@@ -164,26 +165,28 @@ body {
   display: table-row;
 }
 
+
 .tt-table .ttRow {
   display: table-cell;
-  width: 25%;
-  vertical-align: top;
-  padding: 16px 12px;
-  border: 2px solid #176121;
-  font-size: 16px;
-  line-height: 1.75;
+  width: 12.5%;
+  vertical-align: middle;
+  padding: 10px 6px;
+  border: 1px solid #7ab382;
+  font-size: 14px;
+  line-height: 1.4;
   text-align: center;
+  white-space: nowrap;
   box-sizing: border-box;
 }
 
 .tt-table .ttSingleRow {
   display: table-cell;
-  padding: 26px 32px;
-  border: 2px solid #176121;
-  background-color: #f7fcf8;
-  font-size: 26px;
-  line-height: 1.75;
+  padding: 12px 24px;
+  border: 1px solid #7ab382;
+  font-size: 24px;
+  line-height: 1.4;
   text-align: center;
+  white-space: nowrap;
   box-sizing: border-box;
 }
 

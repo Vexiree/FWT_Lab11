@@ -22,12 +22,15 @@ function outNumAsLink($x)
     return (string)$x;
 }
 
+function formatFormula($n, $i)
+{
+    return outNumAsLink($n) . ' x ' . outNumAsLink($i) . ' = ' . outNumAsLink($i * $n);
+}
+
 function outRow($n)
 {
     for ($i = 2; $i <= 9; $i++) {
-        echo '<div class="tt-line">'
-            . outNumAsLink($n) . ' x ' . outNumAsLink($i) . ' = ' . outNumAsLink($i * $n)
-            . '</div>';
+        echo '<div class="tt-line">' . formatFormula($n, $i) . '</div>';
     }
 }
 
@@ -37,20 +40,16 @@ function outTableForm($content)
     echo '<div class="table-wrap"><table class="' . $table_class . '"><tbody>';
     if ($content === null) {
         for ($i = 2; $i <= 9; $i++) {
-            if ($i === 2 || $i === 6) {
-                echo '<tr>';
+            echo '<tr>';
+            for ($n = 2; $n <= 9; $n++) {
+                echo '<td class="ttRow">' . formatFormula($n, $i) . '</td>';
             }
-            echo '<td class="ttRow">';
-            outRow($i);
-            echo '</td>';
-            if ($i === 5 || $i === 9) {
-                echo '</tr>';
-            }
+            echo '</tr>';
         }
     } else {
-        echo '<tr><td class="ttSingleRow">';
-        outRow($content);
-        echo '</td></tr>';
+        for ($i = 2; $i <= 9; $i++) {
+            echo '<tr><td class="ttSingleRow">' . formatFormula($content, $i) . '</td></tr>';
+        }
     }
     echo '</tbody></table></div>';
 }
